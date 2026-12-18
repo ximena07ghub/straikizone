@@ -271,8 +271,8 @@
   gap: 10px;
   border: 1px solid color-mix(in srgb, var(--route-accent) 58%, white);
   border-radius: 12px;
-  background: rgba(255, 255, 255, .92);
-  backdrop-filter: blur(3px);
+  background: #fff;
+  /* Fondo sólido: evita artefactos de composición al animar. */
   box-shadow:
     0 10px 24px rgba(17, 22, 18, .05),
     0 0 0 1px rgba(255, 255, 255, .65) inset,
@@ -393,8 +393,8 @@
   padding: 24px 28px;
   border: 1px solid color-mix(in srgb, var(--route-accent) 48%, white);
   border-radius: 12px;
-  background: rgba(255, 255, 255, .92);
-  backdrop-filter: blur(3px);
+  background: #fff;
+  /* Fondo sólido: evita artefactos de composición al animar. */
   box-shadow:
     0 10px 22px rgba(17, 22, 18, .05),
     0 0 0 1px rgba(255, 255, 255, .68) inset,
@@ -807,4 +807,19 @@
 }
 @media (prefers-reduced-motion:reduce) {
   .route-card-media img { transition:none; }
+}
+
+/* Refresh: tarjetas estables y respuesta visual al seleccionar */
+.route-grid { isolation: isolate; }
+.route-grid .route-card { isolation: isolate; z-index: 0; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.route-grid .route-card .arrow { transition: transform .18s ease; }
+@media (hover:hover) and (pointer:fine) {
+  .route-grid .route-card:hover { transform: translateY(-5px); border-color: var(--route-accent); box-shadow: 0 12px 24px rgba(17,22,18,.13); }
+  .route-grid .route-card:hover .arrow { transform: translateX(3px); }
+}
+.route-grid .route-card:focus-visible { border-color: var(--route-accent); }
+.route-grid .route-card:active { transform: scale(.98); border-color: var(--route-accent); box-shadow: 0 3px 8px rgba(17,22,18,.12); }
+@media (prefers-reduced-motion:reduce) {
+  .route-grid .route-card, .route-grid .route-card .arrow { transition:none; }
+  .route-grid .route-card:hover, .route-grid .route-card:active, .route-grid .route-card:hover .arrow { transform:none; }
 }
