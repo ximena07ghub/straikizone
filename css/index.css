@@ -787,3 +787,24 @@
     transition: none;
   }
 }
+
+/* Refresh: legibilidad y composición sin alterar las funciones */
+.home-hero::before {
+  background: linear-gradient(90deg, rgba(8,16,15,.85) 0%, rgba(8,16,15,.68) 42%, rgba(8,16,15,.18) 100%);
+}
+.hero-description { max-width: 48ch; }
+.route-card-media { aspect-ratio: 16 / 9; }
+.route-card-media img { transition: transform .28s ease; }
+@media (hover:hover) and (pointer:fine) {
+  .route-card:hover .route-card-media img { transform: scale(1.035); }
+}
+@media (max-width:650px) {
+  .home-hero::before { background: linear-gradient(180deg,rgba(8,16,15,.8),rgba(8,16,15,.58)); }
+  .route-card-media { aspect-ratio: 16 / 9; }
+  .route-card { min-width:0; }
+  .route-card h3 { overflow-wrap:anywhere; }
+  .route-card .arrow { margin-top:auto; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .route-card-media img { transition:none; }
+}
