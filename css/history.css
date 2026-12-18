@@ -1031,3 +1031,29 @@
   .history-event-copy { padding: 17px 18px 19px; }
   .history-year { font-size: clamp(1.65rem, 7vw, 2.1rem); }
 }
+
+
+/* Refresh editorial */
+.history-hero { background-image:linear-gradient(90deg,#10291f 0%,rgba(16,41,31,.88) 42%,rgba(16,41,31,.25) 100%),url("../assets/home/historia.jpg"); color:#fff; }
+.history-hero .eyebrow,.history-hero-content > p:last-child { color:#e4eddf; }
+.history-hero-rule { background:#b5d98a; }
+.history-team-heading { background:#173a29; color:#fff; padding:clamp(20px,4vw,48px); border-radius:18px; }
+.history-team-heading .eyebrow,.history-team-location,.history-team-intro { color:#e1eddc; }
+.history-team-card { border-radius:16px; background:linear-gradient(160deg,#fff,#edf3e9); }
+.history-team-card:active { transform:scale(.98); }
+.history-jump { display:flex; flex-wrap:wrap; gap:8px; margin:0 auto 30px; max-width:990px; }
+.history-jump a { padding:10px 15px; border:1px solid #b9cbb3; background:#fff; color:#24572d; border-radius:24px; font-weight:800; }
+.history-jump a:hover,.history-jump a:focus-visible { background:#173a29; color:white; }
+.history-event { scroll-margin-top:110px; }
+.history-event-card { border-radius:16px; }
+.history-event:target .history-event-card { outline:3px solid #639a48; outline-offset:3px; }
+.timeline-image { aspect-ratio:16/10; }
+.timeline-image > img:first-child { display:block; object-position:center; }
+.timeline-vintage > img:first-child { filter:grayscale(1) sepia(.18); }
+.timeline-image .timeline-team-mark { position:absolute; top:12px; left:12px; width:52px; height:52px; padding:5px; object-fit:contain; background:#fff; border-radius:8px; }
+.timeline-image .timeline-team-mark[hidden] { display:none; }
+.history-event-copy .history-event-index { color:#286d30; font-size:.7rem; font-weight:900; letter-spacing:.12em; margin-bottom:8px; }
+.history-event-copy .text-link { display:inline-block; margin-top:12px; }
+@media (min-width:761px) { .history-event { gap:60px; } }
+@media (max-width:760px) { .history-timeline { padding-left:24px!important; } .history-timeline::before { left:7px!important; } .history-event::before { left:-24px!important; } .history-jump { gap:6px; } .history-jump a { padding:9px 12px; } }
+@media (prefers-reduced-motion:reduce) { .history-team-card { transition:none; transform:none!important; } }
