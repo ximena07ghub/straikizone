@@ -823,3 +823,19 @@
   .route-grid .route-card, .route-grid .route-card .arrow { transition:none; }
   .route-grid .route-card:hover, .route-grid .route-card:active, .route-grid .route-card:hover .arrow { transform:none; }
 }
+
+
+/* Refresh: portada editorial deportiva */
+.home-hero { isolation:isolate; background:#142e23; }
+.home-hero .hero-stadium { filter:saturate(.85); }
+.home-hero .hero-copy { position:relative; z-index:2; }
+.home-hero .hero-baseball { letter-spacing:-.065em; }
+.home-hero .hero-description { color:#fff; }
+.home-intro .route-grid { gap:14px; }
+.home-intro .route-card { border-radius:16px; padding:16px; background:#fff; }
+.home-intro .route-card-media { order:-1; border-radius:10px; aspect-ratio:4/3; }
+.home-intro .route-card-copy { display:flex; flex-direction:column; gap:5px; }
+.home-intro .route-card .num { margin-top:3px; }
+.home-panel { border-radius:16px; }
+@media (min-width:1000px) { .home-intro .route-grid { grid-template-columns:repeat(5,minmax(0,1fr)); } }
+@media (max-width:650px) { .home-intro .route-card { padding:10px!important; } .home-intro .route-card-media { aspect-ratio:4/3!important; } }
