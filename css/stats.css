@@ -747,3 +747,19 @@
     }
   }
   
+
+/* Refresh: lectura de datos y desplazamiento contenido */
+.stats-card { border-radius:12px; box-shadow:0 6px 20px rgba(17,22,18,.055); }
+.standings tbody tr:nth-child(even):not(.is-sultanes) { background:#f8faf7; }
+.standings tbody tr:hover { background:#edf3e9; }
+.standings-wrap { overscroll-behavior-x:contain; }
+.league-record { letter-spacing:-.035em; }
+.zone-controls button { transition:background .15s ease,border-color .15s ease; }
+@media (max-width:650px) {
+ .stats-hero h1 { font-size:clamp(2rem,8.5vw,3.6rem); }
+ .stats-card-header { flex-wrap:wrap; }
+ .zone-controls button { min-height:44px; }
+ .standings .team-name { position:sticky; left:0; background:#fff; box-shadow:2px 0 4px rgba(0,0,0,.06); }
+ .standings tr.is-sultanes .team-name { background:#eaf2e5; }
+}
+@media (prefers-reduced-motion:reduce) { .zone-controls button { transition:none; } }
