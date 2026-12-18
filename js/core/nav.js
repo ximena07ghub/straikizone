@@ -205,14 +205,4 @@
 
   window.addEventListener('pageshow', updateAccount);
 
-  // Conservar el sonido original.
-  document.querySelectorAll('button, a').forEach(element => {
-    if (element.dataset.noSound !== undefined) return;
-
-    element.addEventListener(
-      'click',
-      () => window.StrikeZoneFeedback?.click(),
-      { passive: true }
-    );
-  });
 })();
