@@ -16,14 +16,7 @@
       toast.classList.add('is-visible');
       timer = setTimeout(() => toast.classList.remove('is-visible'), duration);
     },
-    click() {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator(); const gain = ctx.createGain();
-        osc.frequency.value = 520; gain.gain.value = .025;
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(); osc.stop(ctx.currentTime + .045);
-      } catch {}
-    }
+    // API conservada para los módulos existentes; interacción silenciosa.
+    click() {}
   };
 })();
