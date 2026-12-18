@@ -40,7 +40,7 @@
         '1869',
         'El béisbol profesional',
         'Los Cincinnati Red Stockings impulsaron el modelo de equipo profesional que marcaría una nueva etapa del deporte.',
-        'https://commons.wikimedia.org/wiki/Special:FilePath/1869-cincinnati-red-stockings.jpg'
+        image('1899')
       ),
       event(
         '1876',
@@ -58,7 +58,7 @@
         '1947',
         'Jackie Robinson transforma MLB',
         'El 15 de abril, Robinson debutó con Brooklyn y rompió la barrera racial de las Grandes Ligas modernas.',
-        'https://commons.wikimedia.org/wiki/Special:FilePath/Jackie_Robinson_in_1947.jpg'
+        image('1946')
       ),
       event(
         '1973',
@@ -91,9 +91,7 @@
         'Correos de México · Centenario de la LMB',
         'https://www.gob.mx/correosdemexico/acciones-y-programas/100-anos-de-la-liga-mexicana-de-beisbol'
       ),
-      lmbHistory,
-      source('Archivo fotográfico · Cincinnati Red Stockings (1869), dominio público', 'https://commons.wikimedia.org/wiki/File:1869-cincinnati-red-stockings.jpg'),
-      source('Archivo fotográfico · Jackie Robinson (1947), dominio público', 'https://commons.wikimedia.org/wiki/File:Jackie_Robinson_in_1947.jpg')
+      lmbHistory
     ]
   };
 
@@ -765,13 +763,6 @@
     `;
   }
 
-  // Fotografías documentales seleccionadas para la cronología general.
-  // Los demás acontecimientos conservan las imágenes locales originales.
-  const historicalCaptions = {
-    '1869': 'Archivo histórico · Cincinnati Red Stockings, 1869',
-    '1947': 'Archivo histórico · Jackie Robinson, 1947'
-  };
-
   // Renderizar una línea del tiempo.
   function renderTimeline(element, events) {
     if (!element) return;
@@ -791,7 +782,7 @@
               onerror="this.onerror=null;this.src='assets/history/1939.png'"
             >
 
-            <span>${escape(historicalCaptions[item.year] && baseball.events.includes(item) ? historicalCaptions[item.year] : "Imagen ilustrativa")}</span>
+            <span>Imagen ilustrativa</span>
           </div>
 
           <div class="history-event-copy">
