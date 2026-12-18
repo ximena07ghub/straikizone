@@ -569,3 +569,21 @@
     transition-duration: .01ms;
   }
 }
+
+
+/* Refresh: conservar las caras y el giro original de las cartas */
+.collection-count { font-variant-numeric:tabular-nums; }
+.collection-filters button,.collection-nav button { transition:background .16s ease,border-color .16s ease; }
+.collection-nav button:not(:disabled):hover { border-color:var(--green); background:#edf3e9; }
+.collect-front img { transition:transform .2s ease; }
+.collection-help article { border-radius:12px; background:#fff; }
+@media (max-width:760px) {
+ .collection-hero h1 { font-size:clamp(2.2rem,9vw,4rem); overflow-wrap:anywhere; }
+ .collection-filters button { min-height:44px; }
+ .collection-nav { display:flex; }
+ .collect-actions .button { min-height:44px; }
+}
+@media (prefers-reduced-motion:reduce) {
+ .collect-front img,.collection-filters button,.collection-nav button { transition:none; }
+ .swiper-slide-active .collect-front:hover img { transform:none; }
+}
