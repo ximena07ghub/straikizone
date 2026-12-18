@@ -1015,3 +1015,19 @@
     transition: none;
   }
 }
+
+/* Refresh: cronología editorial con fotografías históricas */
+.history-event-card { box-shadow: 0 12px 30px rgba(18,35,23,.065); }
+.timeline-image { aspect-ratio: 16 / 9; background: #e4e9e1; }
+.timeline-image img { object-position: center 32%; }
+.timeline-image span { max-width: calc(100% - 18px); font-weight: 750; }
+.history-event-copy h3 { letter-spacing: -.025em; }
+@media (max-width: 760px) {
+  .history-timeline { padding-left: 30px; }
+  .history-timeline::before { left: 8px; }
+  .history-event::before { left: -30px; }
+  .history-event { padding-bottom: 23px; }
+  .timeline-image { aspect-ratio: 16 / 10; }
+  .history-event-copy { padding: 17px 18px 19px; }
+  .history-year { font-size: clamp(1.65rem, 7vw, 2.1rem); }
+}
