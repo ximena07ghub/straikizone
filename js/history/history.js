@@ -764,34 +764,38 @@
   }
 
   // Renderizar una línea del tiempo.
-  function renderTimeline(element, events) {
+  function renderTimeline(element, events, team = null) {
     if (!element) return;
-
-    element.innerHTML = events.map(item => `
-      <article class="history-event">
-        <span class="history-year">
-          ${escape(item.year)}
-        </span>
-
+    const photos = ['assets/home/equipo.jpg','assets/home/estadisticas.jpg','assets/home/galeria1.jpg','assets/home/index.jpg','assets/home/galeria.jpg'];
+    const offset = team ? teams.indexOf(team) : 0;
+    const archive = 'https://cdn.loc.gov/service/pnp/pga/04200/04207v.jpg';
+    const nav = document.createElement('nav');
+    nav.className = 'history-jump';
+    nav.setAttribute('aria-label','Saltar a un acontecimiento');
+    nav.innerHTML = events.map((item,i) => '<a href="#history-event-'+i+'">'+escape(item.year)+'</a>').join('');
+    element.before(nav);
+    element.innerHTML = events.map((item,i) => {
+      const documentary = !team && item.year === '1869';
+      const photo = documentary ? archive : team ? photos[(offset+i)%photos.length] : item.image;
+      return `
+      <article class="history-event" id="history-event-${i}">
+        <span class="history-year">${escape(item.year)}</span>
         <div class="history-event-card">
-          <div class="timeline-image">
-            <img
-              src="${escape(item.image)}"
-              alt=""
-              loading="lazy"
-              onerror="this.onerror=null;this.src='assets/history/1939.png'"
-            >
-
-            <span>Imagen ilustrativa</span>
+          <div class="timeline-image ${team && Number(item.year)<1970?'timeline-vintage':''}">
+            <img src="${escape(photo)}" alt="${documentary?'Litografía del equipo Cincinnati Red Stockings de 1869':'Recurso visual ilustrativo de béisbol'}" loading="lazy" decoding="async"
+              onerror="this.onerror=null;this.src='assets/home/galeria.jpg';this.alt='Fotografía ilustrativa de béisbol';this.parentElement.querySelector('span').textContent='Imagen ilustrativa'">
+            <span>${documentary?'Archivo · Library of Congress':'Imagen ilustrativa'}</span>
+            ${team ? '<img class="timeline-team-mark" src="'+escape(team.targetImage)+'" alt="" loading="lazy" onerror="this.hidden=true">' : ''}
           </div>
-
           <div class="history-event-copy">
+            <p class="history-event-index">CAPÍTULO ${String(i+1).padStart(2,'0')}</p>
             <h3>${escape(item.title)}</h3>
             <p>${escape(item.text)}</p>
+            ${documentary?'<a class="text-link" href="https://www.loc.gov/pictures/item/97519104/" target="_blank" rel="noopener noreferrer">Consultar archivo ↗</a>':''}
           </div>
         </div>
-      </article>
-    `).join('');
+      </article>`;
+    }).join('');
   }
 
   // Mostrar enlaces de fuentes.
@@ -975,7 +979,8 @@
 
   renderTimeline(
     $('[data-team-timeline]'),
-    team.events
+    team.events,
+    team
   );
 
   renderSources(
