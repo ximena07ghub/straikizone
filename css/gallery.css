@@ -396,3 +396,15 @@
     }
   }
   
+
+/* Refresh: medios con miniaturas consistentes y mejor acceso móvil */
+.media-preview { overflow:hidden; background:#e8ede6; }
+.media-preview img, .media-preview video { max-width:100%; }
+.media-card { min-width:0; }
+.media-card:focus-within { outline:2px solid rgba(40,107,40,.32); outline-offset:2px; }
+@media (max-width:650px) {
+  .gallery-nav { overflow-x:auto; flex-wrap:nowrap; scrollbar-width:thin; }
+  .gallery-nav .filter-chip { flex:0 0 auto; }
+  .media-card-content { min-width:0; }
+  .media-card h3 { overflow-wrap:anywhere; }
+}
