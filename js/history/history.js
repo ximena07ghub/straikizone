@@ -766,32 +766,46 @@
   // Renderizar una línea del tiempo.
   function renderTimeline(element, events, team = null) {
     if (!element) return;
-    const photos = ['assets/home/equipo.jpg','assets/home/estadisticas.jpg','assets/home/galeria1.jpg','assets/home/index.jpg','assets/home/galeria.jpg'];
-    const offset = team ? teams.indexOf(team) : 0;
-    const archive = 'https://cdn.loc.gov/service/pnp/pga/04200/04207v.jpg';
+    const commons = (file,caption,credit) => ({url:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=960',source:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file),caption,credit});
+    const stadiums = {
+      sultanes:commons('Estadio de beisbol en Monterrey.jpg','Estadio de Monterrey, 2007','Pzurita · CC BY-SA 3.0'),
+      toros:commons('Estadio Chevron Tijuana.jpg','Estadio Chevron, 2022','Alejandro Guzmán · CC BY-SA 4.0')
+    };
+    const archive = {
+      '1869':commons('1869-cincinnati-red-stockings.jpg','Cincinnati Red Stockings, 1869','Autor desconocido / NYPL · Dominio público en EE. UU.'),
+      '1876':{url:'https://cdn.loc.gov/service/pnp/ggbain/03200/03241v.jpg',source:'https://www.loc.gov/pictures/item/2014683235/',caption:'Liga Nacional: Cincinnati, 1909',credit:'Bain News Service / LOC · Sin restricciones conocidas'},
+      '1947':commons('JackieRobinson1945.jpg','Jackie Robinson, 1945','Library of Congress · Dominio público en EE. UU.')
+    };
+    function selectPhoto(item) {
+      if (!team) return archive[item.year] || {url:item.image,caption:'Imagen ilustrativa'};
+      const title = item.title.toLowerCase();
+      if (/estadio|regreso|participación|debut|llegada/.test(title)) return stadiums[team.id] || {url:'assets/home/galeria.jpg',caption:'Imagen ilustrativa · entorno deportivo'};
+      if (/campeonato|corona|título|bicampeonato|victoria/.test(title)) return {url:'assets/home/index.jpg',caption:'Imagen ilustrativa · acción de juego'};
+      if (/identidad|nombre|presentación/.test(title)) return {url:team.targetImage,caption:'Escudo del equipo'};
+      return {url:'assets/home/equipo.jpg',caption:'Imagen ilustrativa · trayectoria deportiva'};
+    }
     const nav = document.createElement('nav');
     nav.className = 'history-jump';
     nav.setAttribute('aria-label','Saltar a un acontecimiento');
     nav.innerHTML = events.map((item,i) => '<a href="#history-event-'+i+'">'+escape(item.year)+'</a>').join('');
     element.before(nav);
     element.innerHTML = events.map((item,i) => {
-      const documentary = !team && item.year === '1869';
-      const photo = documentary ? archive : team ? photos[(offset+i)%photos.length] : item.image;
+      const photo = selectPhoto(item);
       return `
       <article class="history-event" id="history-event-${i}">
         <span class="history-year">${escape(item.year)}</span>
         <div class="history-event-card">
           <div class="timeline-image ${team && Number(item.year)<1970?'timeline-vintage':''}">
-            <img src="${escape(photo)}" alt="${documentary?'Litografía del equipo Cincinnati Red Stockings de 1869':'Recurso visual ilustrativo de béisbol'}" loading="lazy" decoding="async"
+            <img src="${escape(photo.url)}" alt="${escape(photo.caption)}" loading="lazy" decoding="async"
               onerror="this.onerror=null;this.src='assets/home/galeria.jpg';this.alt='Fotografía ilustrativa de béisbol';this.parentElement.querySelector('span').textContent='Imagen ilustrativa'">
-            <span>${documentary?'Archivo · Library of Congress':'Imagen ilustrativa'}</span>
+            <span>${escape(photo.caption)}</span>
             ${team ? '<img class="timeline-team-mark" src="'+escape(team.targetImage)+'" alt="" loading="lazy" onerror="this.hidden=true">' : ''}
           </div>
           <div class="history-event-copy">
             <p class="history-event-index">CAPÍTULO ${String(i+1).padStart(2,'0')}</p>
             <h3>${escape(item.title)}</h3>
             <p>${escape(item.text)}</p>
-            ${documentary?'<a class="text-link" href="https://www.loc.gov/pictures/item/97519104/" target="_blank" rel="noopener noreferrer">Consultar archivo ↗</a>':''}
+            ${photo.source ? '<p class="timeline-credit"><a href="'+escape(photo.source)+'" target="_blank" rel="noopener noreferrer">'+escape(photo.credit)+'</a> · Encuadre adaptado</p>' : ''}
           </div>
         </div>
       </article>`;
