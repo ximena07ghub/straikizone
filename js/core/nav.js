@@ -205,4 +205,49 @@
 
   window.addEventListener('pageshow', updateAccount);
 
+
+  // Progressive media states: no artificial page-wide loading delay.
+  if (['index.html','galeria.html','novedades.html','historia-beisbol.html','historia-equipo.html','estadisticas.html','coleccion.html'].includes(currentPage)) {
+    const style = document.createElement('style');
+    style.textContent = `
+      .sz-media-pending { background-color:#e5ebe1; animation:sz-media-pulse 1.5s ease-in-out infinite; }
+      @keyframes sz-media-pulse { 50% { background-color:#f3f5ef; } }
+      .sz-media-error { outline:1px dashed #89988a; outline-offset:-1px; }
+      .sz-connection { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); z-index:1000; max-width:90vw; padding:10px 16px; border-radius:8px; background:#173a29; color:white; font-size:14px; box-shadow:0 4px 16px #0002; }
+      .sz-connection[hidden] { display:none; }
+      @media(prefers-reduced-motion:reduce){ .sz-media-pending { animation:none; } }
+    `;
+    document.head.append(style);
+    const seen = new WeakSet();
+    function watchMedia(root) {
+      const images = root.matches?.('main img') ? [root] : root.querySelectorAll?.('main img') || [];
+      images.forEach(img => {
+        if (seen.has(img)) return;
+        seen.add(img);
+        if (!img.complete) img.classList.add('sz-media-pending');
+        const finish = () => img.classList.remove('sz-media-pending');
+        img.addEventListener('load', () => { finish(); img.classList.remove('sz-media-error'); });
+        img.addEventListener('error', () => { finish(); img.classList.add('sz-media-error'); });
+        if (img.complete && !img.naturalWidth && img.getAttribute('src')) img.classList.add('sz-media-error');
+      });
+    }
+    watchMedia(document);
+    const main = document.querySelector('main');
+    if (main) new MutationObserver(records => records.forEach(record => record.addedNodes.forEach(node => {
+      if (node.nodeType === 1) watchMedia(node);
+    }))).observe(main,{childList:true,subtree:true});
+    const notice = document.createElement('div');
+    notice.className = 'sz-connection';
+    notice.setAttribute('role','status');
+    notice.hidden = true;
+    document.body.append(notice);
+    function connection() {
+      notice.hidden = navigator.onLine;
+      notice.textContent = navigator.onLine ? '' : 'Sin conexión. Algunos recursos podrían no estar disponibles.';
+    }
+    window.addEventListener('online',connection);
+    window.addEventListener('offline',connection);
+    connection();
+  }
+
 })();
